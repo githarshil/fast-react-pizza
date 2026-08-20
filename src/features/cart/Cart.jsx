@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Button from "../../ui/button";
 
 const fakeCart = [
   {
@@ -28,12 +29,32 @@ function Cart() {
   const cart = fakeCart;
 
   return (
-    <div>
-      <Link to="/menu">&larr; Back to menu</Link>
+    <div className="m-0.5">
+      <Link to="/menu" className="text-blue-400 hover:text-blue-700">
+        &larr; Back to menu
+      </Link>
 
-      <h2>Your cart, %NAME%</h2>
+      <h2 className="m-1.5">Your cart, %NAME%</h2>
+      <ul className="m-2.5">
+        {fakeCart.map((Item) => {
+          return (
+            <li
+              key={Item.pizzaId}
+              className="mb-2 flex justify-between border-b-1 border-gray-400 pb-2"
+            >
+              <div>
+                {Item.quantity}x {Item.name}
+              </div>
+              <div>
+                {Item.totalPrice} <Button>Delete</Button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
 
-      <div>
+      <div className="m-1.5">
+        {/* video */}
         <Link to="/order/new">Order pizzas</Link>
         <button>Clear cart</button>
       </div>

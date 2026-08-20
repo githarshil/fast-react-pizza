@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Button from "../../ui/button";
 
 // https://uibakery.io/regex-library/phone-number
 const isValidPhone = (str) =>
@@ -38,8 +39,8 @@ function CreateOrder() {
     <div>
       <h2>Ready to order? Let's go!</h2>
 
-      <form>
-        <div>
+      <form className="m-10">
+        <div className="flex flex-col">
           <label>First Name</label>
           <input type="text" name="customer" required />
         </div>
@@ -70,7 +71,7 @@ function CreateOrder() {
         </div>
 
         <div>
-          <button>Order now</button>
+          <Button>Order Now</Button>
         </div>
       </form>
     </div>

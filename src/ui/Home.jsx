@@ -1,11 +1,15 @@
+import CreateUser from "./../features/user/CreateUser";
 function Home() {
   return (
-    <div>
-      <h1>
+    <div className="text-center m-4">
+      <h1 className="font-bold text-2xl">
         The best pizza.
         <br />
-        Straight out of the oven, straight to you.
+        <span className="text-amber-400">
+          Straight out of the oven, straight to you.
+        </span>
       </h1>
+      <CreateUser />
     </div>
   );
 }
