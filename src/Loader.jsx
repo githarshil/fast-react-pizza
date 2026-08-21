@@ -1,6 +1,6 @@
 function Loader() {
   return (
-    <div className="fixed inset-0 z-50 bg-white/60 flex items-center justify-center">
+    <div className="loader-overlay fixed inset-0 z-50 flex items-center justify-center bg-white/60">
       <div className="loader"></div>
     </div>
   );

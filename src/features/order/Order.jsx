@@ -7,6 +7,7 @@ import {
   formatCurrency,
   formatDate,
 } from "../../utils/helpers";
+import OrderItem from "./OrderItem";
 
 const order = {
   id: "ABCDEF",
@@ -58,18 +59,26 @@ function Order() {
   const deliveryIn = calcMinutesLeft(estimatedDelivery);
 
   return (
-    <div>
-      <div>
-        <h2>Status</h2>
+    <div className="mx-auto min-h-full max-w-2xl px-4 py-6">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-bold">
+          Order #{id} <span className="font-normal">status</span>
+        </h2>
 
-        <div>
-          {priority && <span>Priority</span>}
-          <span>{status} order</span>
+        <div className="flex items-center gap-2 text-xs font-bold uppercase">
+          {priority && (
+            <span className="rounded-full bg-red-500 px-3 py-1 text-white">
+              Priority
+            </span>
+          )}
+          <span className="rounded-full bg-emerald-500 px-3 py-1 text-white">
+            {status} order
+          </span>
         </div>
       </div>
 
-      <div>
-        <p>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-stone-200 px-4 py-4 text-sm">
+        <p className="font-semibold">
           {deliveryIn >= 0
             ? `Only ${calcMinutesLeft(estimatedDelivery)} minutes left 😃`
             : "Order should have arrived"}
@@ -77,7 +86,13 @@ function Order() {
         <p>(Estimated delivery: {formatDate(estimatedDelivery)})</p>
       </div>
 
-      <div>
+      <ul className="mb-6 divide-y divide-stone-200">
+        {cart.map((item) => (
+          <OrderItem key={item.pizzaId} item={item} />
+        ))}
+      </ul>
+
+      <div className="bg-stone-200 px-4 py-4 text-sm font-semibold">
         <p>Price pizza: {formatCurrency(orderPrice)}</p>
         {priority && <p>Price priority: {formatCurrency(priorityPrice)}</p>}
         <p>To pay on delivery: {formatCurrency(orderPrice + priorityPrice)}</p>
