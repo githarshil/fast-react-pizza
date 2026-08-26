@@ -1,8 +1,28 @@
 import { formatCurrency } from "../../utils/helpers";
 import Button from "../../ui/button";
+import { useDispatch, useSelector } from "react-redux";
+import { addItem, deleteItem, getCart } from "../cart/cartSlice";
+import UpdateItemQuantity from "../cart/updateItemQuantity";
 
 function MenuItem({ pizza }) {
   const { id, name, unitPrice, ingredients, soldOut, imageUrl } = pizza;
+  const dispatch = useDispatch();
+  const cartItem = useSelector((state) =>
+    getCart(state).find((item) => item.pizzaId === id),
+  );
+  const isInCart = useSelector((state) =>
+    getCart(state).some((item) => item.pizzaId === id),
+  );
+  const handleAdd = function () {
+    const newItem = {
+      pizzaId: id,
+      name,
+      quantity: 1,
+      unitPrice,
+      totalPrice: unitPrice,
+    };
+    dispatch(addItem(newItem));
+  };
 
   return (
     <li className="flex flex-col text-center m-4 h-full ">
@@ -29,7 +49,15 @@ function MenuItem({ pizza }) {
         {!soldOut ? (
           <>
             <p className="mt-1">{formatCurrency(unitPrice)}</p>
-            <Button>Add To Cart</Button>
+            <div className="flex justify-center gap-2">
+              <Button onClick={handleAdd}>Add To Cart</Button>
+              {isInCart && (
+                <UpdateItemQuantity pizzaId={id} quantity={cartItem.quantity} />
+              )}
+              {isInCart && (
+                <Button onClick={() => dispatch(deleteItem(id))}>Delete</Button>
+              )}
+            </div>
           </>
         ) : (
           <p className="font-medium mt-8 ">Sold out</p>
