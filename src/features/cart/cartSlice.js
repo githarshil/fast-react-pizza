@@ -42,7 +42,7 @@ export default cartSlice.reducer;
 
 export const getTotalPrice = (state) =>
   state.cart.cart.reduce(
-    (accumulator, currentItem) => accumulator + currentItem.unitPrice,
+    (accumulator, currentItem) => accumulator + currentItem.totalPrice,
     0,
   );
 export const getTotalQuantity = (state) =>
